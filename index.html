@@ -55,7 +55,7 @@
     .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; }
     .brand { font-family: var(--font-mono); font-weight: 600; font-size: .85rem; letter-spacing: .12em; color: var(--paper); }
     nav a {
-      margin-left: 1.2rem; color: var(--paper-dim); font-size: .88rem;
+      margin-left: 1.2rem; color: var(--signal); font-size: .88rem;
       padding-bottom: 4px; border-bottom: 2px solid transparent;
       transition: color .2s, border-color .2s;
     }
@@ -140,11 +140,13 @@
     /* PROJECT DETAIL */
     #project-detail { display: none; }
     .back-link {
-      font-family: var(--font-mono); font-size: .82rem; color: var(--paper-dim);
+      font-family: var(--font-mono); font-size: .82rem; font-weight: 600;
+      color: var(--ink); background: var(--signal); border: 1px solid var(--signal);
       display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 2rem;
-      cursor: pointer; transition: color .2s; border: none; background: none; padding: 0;
+      padding: .6rem .9rem; border-radius: 6px; cursor: pointer;
+      transition: background .2s, border-color .2s, transform .2s;
     }
-    .back-link:hover { color: var(--signal); }
+    .back-link:hover { color: var(--ink); background: #74a0f2; border-color: #74a0f2; transform: translateX(-2px); text-decoration: none; }
     .detail-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem,5vw,3.2rem); letter-spacing: -.02em; margin-bottom: 1rem; }
     .detail-meta-row { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0 2.5rem; }
     .detail-meta-block { font-family: var(--font-mono); font-size: .78rem; }
@@ -157,8 +159,8 @@
     .detail-block li { position: relative; padding-left: 1.2rem; margin-bottom: .7rem; }
     .detail-block li::before { content: "\2192"; position: absolute; left: 0; color: var(--signal); }
     .detail-nav-btns { display: flex; justify-content: space-between; padding: 2rem 0; border-top: 1px solid var(--panel-line); margin-top: 1rem; }
-    .detail-nav-btns button { font-family: var(--font-mono); font-size: .85rem; background: none; border: none; color: var(--signal); cursor: pointer; padding: 0; }
-    .detail-nav-btns button:hover { text-decoration: underline; }
+    .detail-nav-btns button { font-family: var(--font-mono); font-size: .85rem; font-weight: 600; background: var(--signal); border: 1px solid var(--signal); border-radius: 6px; color: var(--ink); cursor: pointer; padding: .6rem .85rem; transition: background .2s, border-color .2s; }
+    .detail-nav-btns button:hover { background: #74a0f2; border-color: #74a0f2; }
 
     /* TIMELINE */
     .timeline-item {
@@ -194,7 +196,7 @@
       .load-in { animation: none; opacity: 1; transform: none; }
       .reveal { transition: none; opacity: 1; transform: none; }
     }
-    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+    a:focus-visible, .btn:focus-visible, .back-link:focus-visible, .detail-nav-btns button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
   </style>
 </head>
 <body>

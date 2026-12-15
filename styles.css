@@ -57,7 +57,7 @@ header {
 .brand a { color: var(--paper); }
 .brand a:hover { color: var(--signal); text-decoration: none; }
 nav a {
-  margin-left: 1.4rem; color: var(--paper-dim); font-size: .9rem;
+  margin-left: 1.4rem; color: var(--signal); font-size: .9rem;
   padding-bottom: 4px; border-bottom: 2px solid transparent;
   transition: color .2s var(--ease), border-color .2s var(--ease);
 }
@@ -195,11 +195,13 @@ footer { text-align: center; padding: 2.5rem 0; font-family: var(--font-mono); f
    ============================================ */
 .detail-hero { padding: 64px 0 48px; border-bottom: 1px solid var(--panel-line); }
 .back-link {
-  font-family: var(--font-mono); font-size: .82rem; color: var(--paper-dim);
+  font-family: var(--font-mono); font-size: .82rem; font-weight: 600;
+  color: var(--ink); background: var(--signal); border: 1px solid var(--signal);
   display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 2rem;
-  transition: color .2s var(--ease);
+  padding: .6rem .9rem; border-radius: 6px;
+  transition: background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
 }
-.back-link:hover { color: var(--signal); text-decoration: none; }
+.back-link:hover { color: var(--ink); background: #74a0f2; border-color: #74a0f2; transform: translateX(-2px); text-decoration: none; }
 .detail-hero h1 {
   font-family: var(--font-display); font-weight: 600;
   font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.02em; margin-bottom: 1rem;
@@ -223,7 +225,8 @@ footer { text-align: center; padding: 2.5rem 0; font-family: var(--font-mono); f
   font-family: var(--font-mono); font-size: .85rem; max-width: 760px; margin-bottom: 3rem;
 }
 .detail-nav { display: flex; justify-content: space-between; padding: 2rem 0; border-top: 1px solid var(--panel-line); }
-.detail-nav a { font-family: var(--font-mono); font-size: .85rem; }
+.detail-nav a { font-family: var(--font-mono); font-size: .85rem; font-weight: 600; color: var(--ink); background: var(--signal); border: 1px solid var(--signal); border-radius: 6px; padding: .6rem .85rem; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.detail-nav a:hover { background: #74a0f2; border-color: #74a0f2; text-decoration: none; }
 
 /* ============================================
    RESPONSIVE
@@ -247,7 +250,7 @@ footer { text-align: center; padding: 2.5rem 0; font-family: var(--font-mono); f
   .ledger-item, .btn, .tags span { transition: none; }
 }
 
-a:focus-visible, .btn:focus-visible, .ledger-item:focus-visible {
+a:focus-visible, .btn:focus-visible, .ledger-item:focus-visible, .back-link:focus-visible, .detail-nav a:focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 2px;
 }
