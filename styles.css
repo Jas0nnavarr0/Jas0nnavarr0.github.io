@@ -1,5 +1,5 @@
 /* ============================================
-   TOKENS — change colors/fonts here
+   TOKENS - change colors/fonts here
    ============================================ */
 :root {
   --ink:        #15171c;
@@ -64,7 +64,7 @@ nav a {
 nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--signal); text-decoration: none; }
 
 /* ============================================
-   HERO — staggered load-in animation
+   HERO - staggered load-in animation
    ============================================ */
 .hero { min-height: 92vh; display: flex; align-items: center; border-bottom: 1px solid var(--panel-line); }
 .hero-inner { max-width: 720px; }
@@ -97,7 +97,7 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
 .btn.small { font-size: .78rem; padding: .55rem 1rem; }
 
 /* ============================================
-   SECTIONS — shared
+   SECTIONS - shared
    ============================================ */
 .section { padding: 96px 0; border-bottom: 1px solid var(--panel-line); }
 .section-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; color: var(--signal); margin-bottom: .6rem; }
@@ -132,7 +132,7 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
 .tags span:hover { transform: translateY(-2px); border-color: var(--signal); }
 
 /* ============================================
-   PROJECTS — ledger items (clickable)
+   PROJECTS - ledger items (clickable)
    ============================================ */
 .section-hint { font-family: var(--font-mono); font-size: .78rem; color: var(--paper-dim); margin-bottom: 1.5rem; margin-top: -1.5rem; }
 
@@ -176,7 +176,7 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
 .timeline-meta { font-family: var(--font-mono); font-size: .78rem; color: var(--signal); margin-top: .3rem; }
 .timeline-right ul { list-style: none; color: var(--paper-dim); }
 .timeline-right li { position: relative; padding-left: 1.1rem; margin-bottom: .5rem; font-size: .95rem; }
-.timeline-right li::before { content: "\2014"; position: absolute; left: 0; color: var(--paper-dim); }
+.timeline-right li::before { content: "\2022"; position: absolute; left: 0; color: var(--paper-dim); }
 
 /* ============================================
    CONTACT
@@ -238,7 +238,7 @@ footer { text-align: center; padding: 2.5rem 0; font-family: var(--font-mono); f
 }
 
 /* ============================================
-   REDUCED MOTION — respects OS setting
+   REDUCED MOTION - respects OS setting
    ============================================ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

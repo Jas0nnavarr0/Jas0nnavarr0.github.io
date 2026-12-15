@@ -4,7 +4,7 @@
 // in PROJECTS (loaded from ../data.js), and fills the page.
 // Also wires up prev/next navigation.
 //
-// To add content, edit ../data.js — not this file.
+// To add content, edit ../data.js - not this file.
 // ============================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle bad/missing slug gracefully
   if (index === -1) {
-    document.getElementById("page-title").textContent  = "Project not found — Jason T. Navarro";
+    document.getElementById("page-title").textContent  = "Project not found - Jason T. Navarro";
     document.getElementById("detail-title").textContent = "Project not found";
     document.getElementById("detail-problem").textContent = "Head back to the project list to pick one.";
     document.getElementById("nav-prev").style.display = "none";
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const p = PROJECTS[index];
 
   // ---- HEAD ----
-  document.getElementById("page-title").textContent = `${p.title} — Jason T. Navarro`;
+  document.getElementById("page-title").textContent = `${p.title} - Jason T. Navarro`;
 
   // ---- HERO ----
   document.getElementById("detail-title").textContent   = p.title;
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("detail-outcome").textContent   = p.outcome;
   document.getElementById("detail-learned").textContent   = p.learned;
 
-  // Gallery placeholder — swap this out with real <img> tags once you have screenshots
+  // Gallery placeholder - swap this out with real <img> tags once you have screenshots
   document.getElementById("detail-gallery").textContent = p.gallery_note || "📷 Add screenshots or a demo GIF here.";
 
   // GitHub / live link

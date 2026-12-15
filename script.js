@@ -4,7 +4,7 @@
 // handles scroll-reveal, progress rail, nav highlight,
 // counter animations, and footer year.
 //
-// To change content, edit data.js — not this file.
+// To change content, edit data.js - not this file.
 // Page-specific logic lives in projects/project.js
 // ============================================
 
@@ -49,7 +49,7 @@ function renderTimeline(containerId, items) {
       <div class="timeline-left">
         <h3>${item.title}</h3>
         <p class="ledger-meta">${item.org}</p>
-        <p class="timeline-meta">${item.dates}</p>
+        ${item.dates ? `<p class="timeline-meta">${item.dates}</p>` : ""}
       </div>
       <div class="timeline-right">
         <ul>${item.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
