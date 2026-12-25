@@ -21,9 +21,8 @@ function renderProjects() {
       </div>
       <div class="ledger-right">
         <p class="problem"><span class="label">PROBLEM &rsaquo;</span>${p.problem}</p>
-        <p>${p.detail}</p>
         <div class="stack">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
-        <span class="view-link">View case study &rarr;</span>
+        <span class="view-link">See details &rarr;</span>
       </div>
     </div>
   `).join("");

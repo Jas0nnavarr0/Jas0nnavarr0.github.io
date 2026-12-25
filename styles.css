@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
 /* ============================================
    TOKENS - change colors/fonts here
    ============================================ */
@@ -11,7 +13,7 @@
   --signal-dim: #2e3d57;
 
   --font-display: "Space Grotesk", "Arial Narrow", sans-serif;
-  --font-body:    "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-body:    "DM Sans", "Segoe UI", sans-serif;
   --font-mono:    "IBM Plex Mono", monospace;
 
   --maxw:   980px;
@@ -66,7 +68,7 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
 /* ============================================
    HERO - staggered load-in animation
    ============================================ */
-.hero { min-height: 92vh; display: flex; align-items: center; border-bottom: 1px solid var(--panel-line); }
+.hero { min-height: 76vh; display: flex; align-items: center; border-bottom: 1px solid var(--panel-line); }
 .hero-inner { max-width: 720px; }
 
 .load-in { opacity: 0; transform: translateY(18px); animation: loadIn .7s var(--ease) forwards; }
@@ -99,11 +101,11 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
 /* ============================================
    SECTIONS - shared
    ============================================ */
-.section { padding: 96px 0; border-bottom: 1px solid var(--panel-line); }
+.section { padding: 56px 0; border-bottom: 1px solid var(--panel-line); }
 .section-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; color: var(--signal); margin-bottom: .6rem; }
 .section h2 {
   font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 2.5rem; letter-spacing: -.01em;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1.5rem; letter-spacing: -.01em;
 }
 
 /* scroll-reveal: JS adds .is-visible when element enters viewport */
@@ -116,16 +118,16 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
 /* ============================================
    ABOUT
    ============================================ */
-.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; margin-bottom: 2rem; }
+.about-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-bottom: 1rem; }
 .about-text p { color: var(--paper-dim); margin-bottom: 1rem; }
-.about-stats { display: flex; flex-direction: column; gap: 1.4rem; border-left: 1px solid var(--panel-line); padding-left: 1.5rem; }
-.stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: var(--signal); display: block; }
+.about-stats { display: flex; flex-direction: row; gap: 2rem; border-top: 1px solid var(--panel-line); padding-top: 1rem; }
+.stat-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--signal); display: block; }
 .stat-label { font-size: .85rem; color: var(--paper-dim); }
 .tags { margin-top: 1.5rem; }
 .tags span {
-  display: inline-block; font-family: var(--font-mono); font-size: .78rem;
+  display: inline-block; font-family: var(--font-body); font-size: .75rem;
   background: var(--signal-dim); color: var(--paper); border: 1px solid var(--panel-line);
-  padding: .4rem .7rem; border-radius: 999px; margin: .25rem .3rem .25rem 0;
+  padding: .25rem .55rem; border-radius: 999px; margin: .15rem .2rem .15rem 0;
   transition: transform .15s var(--ease), border-color .15s var(--ease);
   cursor: default;
 }
@@ -136,31 +138,32 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
    ============================================ */
 .section-hint { font-family: var(--font-mono); font-size: .78rem; color: var(--paper-dim); margin-bottom: 1.5rem; margin-top: -1.5rem; }
 
+#project-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
 .ledger-item {
-  border-top: 1px solid var(--panel-line); padding: 1.8rem 0;
-  display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem;
+  border-top: 1px solid var(--panel-line); padding: 1.15rem 0;
+  display: block;
   cursor: pointer;
   transition: background .25s var(--ease), padding-left .25s var(--ease);
 }
-.ledger-item:last-child { border-bottom: 1px solid var(--panel-line); }
+.ledger-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--panel-line); }
 .ledger-item:hover { background: rgba(91,141,239,0.05); padding-left: .6rem; }
 .ledger-left h3 {
-  font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-bottom: .4rem;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: .25rem;
   transition: color .2s var(--ease);
 }
 .ledger-item:hover .ledger-left h3 { color: var(--signal); }
 .ledger-meta { font-family: var(--font-mono); font-size: .78rem; color: var(--paper-dim); }
-.ledger-right .problem { font-size: .95rem; margin-bottom: .6rem; }
+.ledger-right .problem { font-size: .92rem; margin-bottom: .3rem; }
 .ledger-right .problem .label { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; color: var(--signal); margin-right: .4rem; }
 .ledger-right p { color: var(--paper-dim); }
-.ledger-right .stack { margin-top: .8rem; }
+.ledger-right .stack { margin-top: .45rem; }
 .ledger-right .stack span {
-  font-family: var(--font-mono); font-size: .72rem; color: var(--paper-dim);
-  border: 1px solid var(--panel-line); padding: .25rem .5rem; border-radius: 4px;
+  font-family: var(--font-mono); font-size: .68rem; color: var(--paper-dim);
+  border: 1px solid var(--panel-line); padding: .18rem .4rem; border-radius: 4px;
   margin-right: .35rem; display: inline-block; margin-bottom: .3rem;
 }
 .view-link {
-  font-family: var(--font-mono); font-size: .8rem; margin-top: .6rem;
+  font-family: var(--font-mono); font-size: .76rem; margin-top: .35rem;
   display: inline-flex; align-items: center; gap: .3rem; color: var(--signal);
 }
 
@@ -168,8 +171,8 @@ nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--sign
    TIMELINE (experience + education)
    ============================================ */
 .timeline-item {
-  border-top: 1px solid var(--panel-line); padding: 1.6rem 0;
-  display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem;
+  border-top: 1px solid var(--panel-line); padding: 1.1rem 0;
+  display: grid; grid-template-columns: 1fr 2.2fr; gap: 1.4rem;
 }
 .timeline-item:last-child { border-bottom: 1px solid var(--panel-line); }
 .timeline-left h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
@@ -233,11 +236,23 @@ footer { text-align: center; padding: 2.5rem 0; font-family: var(--font-mono); f
    ============================================ */
 @media (max-width: 720px) {
   nav a { margin-left: .8rem; font-size: .8rem; }
+  .hero { min-height: 72vh; }
+  .section { padding: 44px 0; }
   .about-grid { grid-template-columns: 1fr; }
-  .about-stats { border-left: none; border-top: 1px solid var(--panel-line); padding-left: 0; padding-top: 1.5rem; flex-direction: row; justify-content: space-between; }
+  .about-stats { gap: 1rem; justify-content: space-between; }
+  #project-ledger { grid-template-columns: 1fr; }
   .ledger-item, .timeline-item { grid-template-columns: 1fr; gap: .8rem; }
   .ledger-item:hover { padding-left: 0; }
   .detail-meta-row { gap: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .nav { height: auto; min-height: 64px; align-items: flex-start; flex-direction: column; justify-content: center; gap: .35rem; padding-top: .65rem; padding-bottom: .65rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .15rem .75rem; }
+  nav a { margin: 0; }
+  .about-stats { gap: .6rem; }
+  .stat-num { font-size: 1.4rem; }
+  .stat-label { font-size: .72rem; }
 }
 
 /* ============================================

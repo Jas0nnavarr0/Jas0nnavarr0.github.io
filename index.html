@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Jason T. Navarro - Software Engineering Student</title>
+  <title>Jason T. Navarro: Software Engineering Student</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     /* ============================================
        TOKENS
@@ -17,7 +20,7 @@
       --signal:     #5b8def;
       --signal-dim: #2e3d57;
       --font-display: "Space Grotesk", "Arial Narrow", sans-serif;
-      --font-body:    "IBM Plex Sans", "Segoe UI", sans-serif;
+      --font-body:    "DM Sans", "Segoe UI", sans-serif;
       --font-mono:    "IBM Plex Mono", monospace;
       --maxw:   980px;
       --radius: 10px;
@@ -62,7 +65,7 @@
     nav a.active, nav a:hover { color: var(--paper); border-bottom-color: var(--signal); text-decoration: none; }
 
     /* HERO */
-    .hero { min-height: 92vh; display: flex; align-items: center; border-bottom: 1px solid var(--panel-line); }
+    .hero { min-height: 76vh; display: flex; align-items: center; border-bottom: 1px solid var(--panel-line); }
     .hero-inner { max-width: 720px; }
     .load-in { opacity: 0; transform: translateY(18px); animation: loadIn .7s var(--ease) forwards; }
     .d1 { animation-delay: .05s; } .d2 { animation-delay: .18s; }
@@ -86,11 +89,11 @@
     .btn.primary:hover { background: #74a0f2; }
 
     /* SECTIONS */
-    .section { padding: 88px 0; border-bottom: 1px solid var(--panel-line); }
+    .section { padding: 56px 0; border-bottom: 1px solid var(--panel-line); }
     .section-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; color: var(--signal); margin-bottom: .6rem; }
     .section h2 {
       font-family: var(--font-display); font-weight: 600;
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 2.5rem; letter-spacing: -.01em;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1.5rem; letter-spacing: -.01em;
     }
     .section-hint { font-family: var(--font-mono); font-size: .78rem; color: var(--paper-dim); margin-bottom: 1.5rem; margin-top: -1.8rem; }
 
@@ -100,42 +103,42 @@
     .js-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     /* ABOUT */
-    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; margin-bottom: 2rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-bottom: 1rem; }
     .about-text p { color: var(--paper-dim); margin-bottom: 1rem; }
-    .about-stats { display: flex; flex-direction: column; gap: 1.4rem; border-left: 1px solid var(--panel-line); padding-left: 1.5rem; }
-    .stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: var(--signal); display: block; }
+    .about-stats { display: flex; flex-direction: row; gap: 2rem; border-top: 1px solid var(--panel-line); padding-top: 1rem; }
+    .stat-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--signal); display: block; }
     .stat-label { font-size: .85rem; color: var(--paper-dim); }
     .tags { margin-top: 1.5rem; }
     .tags span {
-      display: inline-block; font-family: var(--font-mono); font-size: .78rem;
+      display: inline-block; font-family: var(--font-body); font-size: .75rem;
       background: var(--signal-dim); color: var(--paper); border: 1px solid var(--panel-line);
-      padding: .4rem .7rem; border-radius: 999px; margin: .25rem .3rem .25rem 0;
+      padding: .25rem .55rem; border-radius: 999px; margin: .15rem .2rem .15rem 0;
       transition: transform .15s, border-color .15s; cursor: default;
     }
     .tags span:hover { transform: translateY(-2px); border-color: var(--signal); }
 
     /* PROJECTS - page view system */
-    #projects-list, #project-detail { }
+    #projects-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
     .ledger-item {
-      border-top: 1px solid var(--panel-line); padding: 1.8rem 0;
-      display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem;
+      border-top: 1px solid var(--panel-line); padding: 1.15rem 0;
+      display: block;
       cursor: pointer; transition: background .25s, padding-left .25s;
     }
-    .ledger-item:last-child { border-bottom: 1px solid var(--panel-line); }
+    .ledger-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--panel-line); }
     .ledger-item:hover { background: rgba(91,141,239,0.05); padding-left: .6rem; }
-    .ledger-left h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-bottom: .4rem; transition: color .2s; }
+    .ledger-left h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: .25rem; transition: color .2s; }
     .ledger-item:hover .ledger-left h3 { color: var(--signal); }
     .ledger-meta { font-family: var(--font-mono); font-size: .78rem; color: var(--paper-dim); }
-    .ledger-right .problem { font-size: .95rem; margin-bottom: .6rem; }
+    .ledger-right .problem { font-size: .92rem; margin-bottom: .3rem; }
     .ledger-right .problem .label { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; color: var(--signal); margin-right: .4rem; }
     .ledger-right p { color: var(--paper-dim); }
-    .ledger-right .stack { margin-top: .8rem; }
+    .ledger-right .stack { margin-top: .45rem; }
     .ledger-right .stack span {
-      font-family: var(--font-mono); font-size: .72rem; color: var(--paper-dim);
-      border: 1px solid var(--panel-line); padding: .25rem .5rem; border-radius: 4px;
+      font-family: var(--font-mono); font-size: .68rem; color: var(--paper-dim);
+      border: 1px solid var(--panel-line); padding: .18rem .4rem; border-radius: 4px;
       margin-right: .35rem; display: inline-block; margin-bottom: .3rem;
     }
-    .view-link { font-family: var(--font-mono); font-size: .8rem; margin-top: .6rem; display: inline-flex; align-items: center; gap: .3rem; color: var(--signal); }
+    .view-link { font-family: var(--font-mono); font-size: .76rem; margin-top: .35rem; display: inline-flex; align-items: center; gap: .3rem; color: var(--signal); }
 
     /* PROJECT DETAIL */
     #project-detail { display: none; }
@@ -152,7 +155,7 @@
     .detail-meta-block { font-family: var(--font-mono); font-size: .78rem; }
     .detail-meta-block .k { color: var(--paper-dim); display: block; letter-spacing: .08em; margin-bottom: .25rem; }
     .detail-meta-block .v { color: var(--paper); }
-    .detail-block { margin-bottom: 2.5rem; max-width: 760px; }
+    .detail-block { margin-bottom: 1.5rem; max-width: 760px; }
     .detail-block h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--signal); margin-bottom: .8rem; }
     .detail-block p { color: var(--paper-dim); margin-bottom: .6rem; }
     .detail-block ul { list-style: none; color: var(--paper-dim); }
@@ -164,8 +167,8 @@
 
     /* TIMELINE */
     .timeline-item {
-      border-top: 1px solid var(--panel-line); padding: 1.6rem 0;
-      display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem;
+      border-top: 1px solid var(--panel-line); padding: 1.1rem 0;
+      display: grid; grid-template-columns: 1fr 2.2fr; gap: 1.4rem;
     }
     .timeline-item:last-child { border-bottom: 1px solid var(--panel-line); }
     .timeline-left h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
@@ -184,12 +187,25 @@
 
     /* RESPONSIVE */
     @media (max-width: 720px) {
-      nav a { margin-left: .7rem; font-size: .8rem; }
+      nav a { margin-left: .55rem; font-size: .78rem; }
+      .hero { min-height: 72vh; }
+      .section { padding: 44px 0; }
       .about-grid { grid-template-columns: 1fr; }
-      .about-stats { border-left: none; border-top: 1px solid var(--panel-line); padding-left: 0; padding-top: 1.5rem; flex-direction: row; justify-content: space-between; }
-      .ledger-item, .timeline-item { grid-template-columns: 1fr; gap: .8rem; }
+      .about-stats { gap: 1rem; justify-content: space-between; }
+      #projects-list { grid-template-columns: 1fr; }
+      .ledger-item, .timeline-item { grid-template-columns: 1fr; gap: .55rem; }
       .ledger-item:hover { padding-left: 0; }
+      .ledger-item:nth-last-child(-n+2) { border-bottom: 0; }
+      .ledger-item:last-child { border-bottom: 1px solid var(--panel-line); }
       .detail-meta-row { gap: 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .nav { height: auto; min-height: 64px; align-items: flex-start; flex-direction: column; justify-content: center; gap: .35rem; padding-top: .65rem; padding-bottom: .65rem; }
+      nav { display: flex; flex-wrap: wrap; gap: .15rem .75rem; }
+      nav a { margin: 0; }
+      .about-stats { gap: .6rem; }
+      .stat-num { font-size: 1.4rem; }
+      .stat-label { font-size: .72rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -222,7 +238,7 @@
   <div class="container hero-inner">
     <p class="eyebrow load-in d1">SOFTWARE ENGINEERING STUDENT &middot; SJSU</p>
     <h1 class="load-in d2">Jason T.<br>Navarro</h1>
-    <p class="subtitle load-in d3">B.S. Software Engineering student building full-stack applications with Java, Spring Boot, React, and MySQL.</p>
+    <p class="subtitle load-in d3">B.S. Software Engineering student building full stack applications with Java, Spring Boot, React, and MySQL.</p>
     <div class="hero-buttons load-in d4">
       <a href="#projects" class="btn primary">See the work</a>
       <a href="#contact" class="btn">Get in touch</a>
@@ -236,7 +252,7 @@
   <h2 class="reveal">Who I am</h2>
   <div class="about-grid reveal">
     <div class="about-text">
-      <p>I'm a Software Engineering student at San Jos&eacute; State University, expected to graduate May 2027. I build full-stack applications with Java, Spring Boot, React, and MySQL.</p>
+      <p>I'm a Software Engineering student at San Jos&eacute; State University, expected to graduate May 2027. I build full stack applications with Java, Spring Boot, React, and MySQL.</p>
       <p>My projects include REST APIs, database design, authentication, and frontend development. I'm seeking a software engineering internship focused on building software.</p>
     </div>
     <div class="about-stats">
@@ -266,7 +282,7 @@
 <section id="projects" class="section container">
   <p class="section-label reveal">02 | Projects</p>
   <h2 class="reveal">Projects</h2>
-  <p class="section-hint reveal">Click any project for the full technical breakdown &rarr;</p>
+  <p class="section-hint reveal">Select a project to see details.</p>
 
   <!-- Project list view -->
   <div id="projects-list"></div>
@@ -333,14 +349,14 @@
   ============================================ */
   const PROJECTS = [
     {
-      title: "RevMatch - Car Race Outcome Simulator",
-      meta: "Senior Capstone (CMPE 195A) | 2026 - Present | React, Java, Spring Boot",
-      problem: "Simulates race outcomes using driver skill, car performance, track conditions, pit strategy, and random events.",
-      detail: "Full-stack capstone with a React frontend and Spring Boot REST backend.",
+      title: "RevMatch: Car Race Outcome Simulator",
+      meta: "Senior Capstone, CMPE 195A | 2026 to Present | React, Java, Spring Boot",
+      problem: "Simulates races using driver, car, track, pit, and event factors.",
+      detail: "Full stack capstone with a React frontend and Spring Boot REST backend.",
       stack: ["React", "Java", "Spring Boot"],
       link: null,
       role: "Frontend developer (team project)",
-      timeline: "2026 - Present",
+      timeline: "2026 to Present",
       overview: "A capstone simulator for comparing race outcomes across drivers, cars, tracks, pit strategies, and random events.",
       challenge: "Race inputs and results need data models that support repeatable comparisons.",
       approach: [
@@ -352,69 +368,68 @@
       learned: "The project is ongoing."
     },
     {
-      title: "AI Model Testing - Google Gemini",
-      meta: "Software Quality Engineering (CMPE 187) | Sep 2026 - Present",
-      problem: "Evaluating Gemini's image-classification accuracy and performance on CAPTCHA-style images.",
-      detail: "Designing test cases for image classification accuracy and performance.",
-      stack: ["Google Gemini", "Test Design", "Image Classification"],
+      title: "AI Model Testing: Claude AI",
+      meta: "Software Quality Engineering, CMPE 187 | Sep 2026 to Present",
+      problem: "Testing Claude AI's image classification on CAPTCHA images.",
+      detail: "Designing tests to measure classification accuracy and performance.",
+      stack: ["Claude AI", "Test Design", "Image Classification"],
       link: null,
       role: "Software Quality Engineering project",
-      timeline: "Sep 2026 - Present",
-      overview: "A course project testing Google Gemini on CAPTCHA-style images.",
+      timeline: "Sep 2026 to Present",
+      overview: "A course project testing Claude AI on CAPTCHA images.",
       challenge: "Measure image-classification accuracy and performance with defined test cases.",
-      approach: ["Designing test cases for CAPTCHA-style images."],
+      approach: ["Designing test cases for CAPTCHA images."],
       outcome: "Testing is in progress.",
       learned: "Evaluation is ongoing."
     },
     {
       title: "Movie Rental Database",
-      meta: "Oct \u2013 Dec 2025 - React + Vite, Spring Boot, MySQL",
-      problem: "A complete full-stack web application for browsing, renting, and reviewing movies - built to practice an end-to-end client-to-database architecture.",
-      detail: "React + Vite frontend, Spring Boot REST backend, MySQL database. Covers user authentication, a browsable movie catalog, rental management, and a review system.",
+      meta: "Oct to Dec 2025 | React + Vite, Spring Boot, MySQL",
+      problem: "A full stack app for browsing, renting, and reviewing movies.",
+      detail: "React and Vite frontend, Spring Boot REST API, and MySQL database.",
       stack: ["React", "Vite", "Spring Boot", "MySQL", "Redux", "Axios", "Tailwind CSS", "Java"],
       link: { label: "View on GitHub", url: "https://github.com/Jas0nnavarr0/Movie-Rental" },
-      role: "Full-stack developer (team project)",
-      timeline: "Oct \u2013 Dec 2025",
-      overview: "A full-stack movie rental platform handling the complete user lifecycle - account creation, authentication, catalog browsing, renting, and reviews. Built as a team to practice coordinating across the stack rather than working in a single layer.",
-      challenge: "Keeping the React frontend decoupled from the Java backend while sharing a consistent data contract, and designing a MySQL schema that could handle account state, rental status, and reviews without circular dependencies.",
+      role: "Full stack developer (team project)",
+      timeline: "Oct to Dec 2025",
+      overview: "Users can create accounts, browse movies, rent titles, and leave reviews.",
+      challenge: "Coordinate the frontend and backend through clear API contracts and data models.",
       approach: [
-        "Architected the React + Vite frontend with Redux managing global auth and rental state, and React Router handling client-side navigation between views.",
-        "Built a Spring Boot REST API layer with clearly defined endpoints, allowing frontend and backend development to run in parallel once contracts were agreed on.",
-        "Modeled the MySQL schema around three core entities (users, movies, rentals) with reviews tied to completed rentals to enforce data integrity.",
-        "Used Axios for all HTTP communication, with interceptors handling auth token injection on protected routes."
+        "Built most of the frontend with React and Vite.",
+        "Connected the app to Spring Boot REST APIs.",
+        "Used MySQL to manage accounts, movies, rentals, and reviews."
       ],
-      outcome: "A fully functional rental platform covering the complete user flow, demonstrating coordination across React, a Java REST API, and a relational database.",
-      learned: "Defining API contracts before writing implementation code was the most important technical decision - it eliminated the bottleneck of waiting on one layer before starting another."
+      outcome: "Built the core account, catalog, rental, and review workflows.",
+      learned: "Agreeing on API contracts early helped the team work in parallel."
     },
     {
-      title: "Lost & Found Tracker",
-      meta: "Aug \u2013 Dec 2025 - Java, Spring Boot, MySQL",
-      problem: "A full-stack system for reporting, searching, and claiming lost items on campus, with user authentication and a structured item-status lifecycle.",
-      detail: "Spring Boot backend with REST APIs, JWT-based authentication, and a MySQL schema designed around item state transitions (lost \u2192 found \u2192 claimed).",
+      title: "Lost and Found Tracker",
+      meta: "Aug to Dec 2025 | Java, Spring Boot, MySQL",
+      problem: "A campus tool for reporting and recovering lost items.",
+      detail: "Designed REST APIs, authentication flows, and data models for item recovery.",
       stack: ["Java", "Spring Boot", "MySQL", "REST APIs", "JWT", "Spring Security"],
       link: { label: "View on GitHub", url: "https://github.com/Jas0nnavarr0/Lost-and-Found" },
-      role: "Backend developer (team project)",
-      timeline: "Aug \u2013 Dec 2025",
-      overview: "A campus lost-and-found platform built to replace the scattered group-chat system that existed before. Focused on the backend: REST API design, authentication, and database modeling for a stateful item lifecycle.",
-      challenge: "Designing a data model that could accurately represent item state over time while keeping the API surface clean and the auth system secure without overcomplicating submission for end users.",
+      role: "Project team member",
+      timeline: "Aug to Dec 2025",
+      overview: "A campus platform for reporting, searching, and claiming lost items.",
+      challenge: "Model item status clearly while keeping reporting and searching straightforward.",
       approach: [
-        "Designed REST API contracts as a team before implementation, agreeing on endpoint structure, request/response shapes, and error handling up front.",
-        "Implemented JWT-based auth using Spring Security so item reports could be tied to verified users without requiring complex session management.",
-        "Modeled item state as a lifecycle (lost \u2192 found \u2192 claimed) rather than a simple record, enabling future filtering and matching features.",
-        "Wrote integration tests against the API layer to catch regressions as the schema evolved."
+        "Translated team requirements into REST API contracts.",
+        "Built authentication flows with Spring Security.",
+        "Modeled item states from lost to found to claimed.",
+        "Presented the architecture to non-technical stakeholders."
       ],
-      outcome: "A working backend system with secure authentication, a clean REST API, and a stateful data model that supports the full item recovery workflow.",
-      learned: "Thinking about data as state machines rather than static records made the schema more flexible and easier to query - a pattern I'll carry into future projects."
+      outcome: "Created a documented backend design for the item recovery workflow.",
+      learned: "Presenting the architecture helped clarify technical decisions."
     },
     {
       title: "Movie Recommendation Generator",
-      meta: "Oct 2025 - Dec 2025 | React, Vite, Redux, Tailwind CSS, Spring Boot, MySQL",
-      problem: "Recommends movies based on user-selected genres.",
+      meta: "Oct to Dec 2025 | React, Vite, Redux, Tailwind CSS, Spring Boot, MySQL",
+      problem: "Recommends movies by genre.",
       detail: "Interactive web application built with React, Vite, Redux, Tailwind CSS, Spring Boot, and MySQL.",
       stack: ["React", "Vite", "Redux", "Tailwind CSS", "Spring Boot", "MySQL"],
       link: null,
       role: "Project",
-      timeline: "Oct 2025 - Dec 2025",
+      timeline: "Oct to Dec 2025",
       overview: "An interactive web application that recommends movies based on selected genres.",
       challenge: "Presenting relevant movie recommendations as users select genres.",
       approach: [
@@ -427,41 +442,40 @@
     {
       title: "Personal Portfolio Website",
       meta: "JavaScript, HTML, CSS",
-      problem: "A performant, maintainable portfolio site built as a single HTML file with no build tooling, deployable to GitHub Pages with zero configuration.",
-      detail: "All CSS, JavaScript, and content in one file. Scroll-triggered animations via IntersectionObserver, animated counters, a scroll progress rail, and a client-side project detail view - no frameworks required.",
+      problem: "A responsive portfolio built with HTML, CSS, and JavaScript.",
+      detail: "Features scroll reveals, animated counters, and interactive project details.",
       stack: ["JavaScript", "HTML", "CSS", "IntersectionObserver API", "GitHub Pages"],
       link: { label: "You\u2019re looking at it", url: "#" },
       role: "Solo project",
       timeline: "Ongoing",
-      overview: "This site - built to be fast, easy to maintain, and deployable with a single file upload. The constraint of no build tooling pushed cleaner architecture decisions than a framework scaffold would have.",
-      challenge: "Implementing a smooth animation system, client-side routing between project views, and responsive layout - all without a framework, build step, or external dependencies.",
+      overview: "This site presents my projects, experience, and education in a responsive layout.",
+      challenge: "Keep the portfolio easy to maintain without a build step.",
       approach: [
-        "Used IntersectionObserver for scroll-triggered reveals rather than scroll event listeners, keeping animation logic efficient and off the main thread.",
-        "Built a client-side project detail view that shows/hides content rather than navigating to separate pages, eliminating the need for a router or multiple HTML files.",
-        "Applied progressive enhancement: all content is visible without JavaScript, animations layer on top only if the browser supports them.",
-        "Structured CSS with custom properties (design tokens) at the top so the visual system is easy to adjust without hunting through the stylesheet."
+        "Used IntersectionObserver for scroll-triggered reveals.",
+        "Built project details into the page without a separate router.",
+        "Used CSS variables to keep colors and styling consistent."
       ],
-      outcome: "A single-file site with smooth animations, zero dependencies, and a 100% GitHub Pages compatibility record.",
-      learned: "Progressive enhancement - building the base experience first, then layering on JavaScript - is a discipline that prevents entire sites from going blank when something breaks."
+      outcome: "A lightweight site that runs without a build step.",
+      learned: "Progressive enhancement keeps core content accessible when scripts are unavailable."
     },
     {
       title: "Autonomous Small Robot",
-      meta: "Aug 2023 \u2013 Dec 2024 - C, VEX Cortex",
-      problem: "A sensor-driven autonomous robot programmed in C to navigate a course and avoid collisions without remote control input.",
-      detail: "Sensor integration, motor control, and collision-detection logic written in C on a VEX Cortex microcontroller. Iterated on motion algorithms across multiple physical test cycles.",
+      meta: "Aug 2023 to Dec 2024 | C, VEX Cortex Microcontroller",
+      problem: "A sensor based robot that navigates and avoids obstacles.",
+      detail: "Programmed in C on a VEX Cortex microcontroller.",
       stack: ["C", "VEX Cortex", "Sensor Integration", "Motor Control", "Embedded Systems"],
       link: null,
       role: "Programmer (team project)",
-      timeline: "Aug 2023 \u2013 Dec 2024",
-      overview: "An embedded systems project: programming a physical robot to navigate autonomously using onboard sensors, with no remote input during operation. Required tight feedback loops between code changes and physical testing.",
-      challenge: "Sensor noise and inconsistent motor response produced non-deterministic behavior - the same code could behave differently between runs, making debugging harder than any software-only project.",
+      timeline: "Aug 2023 to Dec 2024",
+      overview: "A VEX Cortex robot programmed to navigate and avoid obstacles using onboard sensors.",
+      challenge: "Sensor noise and motor variation made behavior inconsistent between test runs.",
       approach: [
-        "Wrote navigation and collision-detection logic in C, reading sensor values directly and translating them into motor commands in real time.",
-        "Adopted a methodical debugging approach: changing one variable per test cycle (sensor threshold, motor speed, timing) to isolate causes of unexpected behavior.",
-        "Tuned collision-detection thresholds empirically across repeated physical runs to find values that balanced sensitivity against false positives."
+        "Programmed sensor-based movement and collision detection in C.",
+        "Tested and adjusted motion algorithms over repeated runs.",
+        "Tuned sensor thresholds to improve speed and accuracy."
       ],
-      outcome: "A robot that completed the navigation course autonomously and reliably, with measurably improved speed and accuracy across successive iterations.",
-      learned: "Physical systems introduced a category of bug - hardware variance, environmental noise - that doesn\u2019t exist in pure software. It made me a more systematic debugger."
+      outcome: "Improved the robot's navigation speed and accuracy through testing.",
+      learned: "Hardware testing requires accounting for sensor and motor variation."
     }
   ];
 
@@ -469,17 +483,17 @@
     {
       title: "Customer Service Associate",
       org: "Home Depot, Gilroy, CA",
-      dates: "May 2025 \u2013 Present",
+      dates: "May 2025 to Present",
       points: [
         "Resolve POS and checkout issues during busy shifts.",
-        "Coordinate with inventory staff to locate out-of-stock and high-demand items.",
+        "Coordinate with inventory staff to find unavailable and frequently requested items.",
         "Track stock and coordinate replenishment with floor staff."
       ]
     },
     {
       title: "Starter & Cart Barn Attendant & Grounds Keeper",
       org: "Eagle Ridge Golf Course, Gilroy, CA",
-      dates: "June 2023 \u2013 Jan 2025",
+      dates: "June 2023 to January 2025",
       points: [
         "Managed cart operations and supported Pro Shop staff.",
         "Maintained range equipment and coordinated tee times for 50+ daily players.",
@@ -499,13 +513,13 @@
       title: "B.S. Software Engineering",
       org: "San Jos\u00e9 State University, San Jos\u00e9, CA",
       dates: "Expected May 2027",
-      points: ["Relevant coursework: Data Structures and Algorithms, Programming Methodology, Discrete Mathematics, Calculus I-III, Physics I-II."]
+      points: ["Relevant coursework: Data Structures and Algorithms, Programming Methodology, Discrete Mathematics, Calculus I to III, Physics I to II."]
     },
     {
       title: "Amazon Junior Software Developer Professional Certificate",
       org: "Issued via Coursera",
       dates: "Fall 2025",
-      points: ["Full-stack Java development with Spring Boot and SQL, SDLC, OOP, responsive web design, and generative AI tools."]
+      points: ["Full stack Java development with Spring Boot and SQL, SDLC, OOP, responsive web design, and generative AI tools."]
     },
   ];
 
@@ -567,9 +581,8 @@
         </div>
         <div class="ledger-right">
           <p class="problem"><span class="label">OVERVIEW &rsaquo;</span>${p.problem}</p>
-          <p>${p.detail}</p>
           <div class="stack">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
-          <span class="view-link">Technical breakdown &rarr;</span>
+          <span class="view-link">See details &rarr;</span>
         </div>
       </div>
     `).join("");
